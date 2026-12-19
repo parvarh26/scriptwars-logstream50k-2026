@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LogStream 50K (Lite) - Virtualized Terminal Inspector</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">LS</span>
+          <div>
+            <h1>LogStream 50K <span class="badge">LITE</span></h1>
+            <p class="subtitle">Zero-Jank Virtualized Log Terminal (&lt;= 60 DOM Nodes)</p>
+          </div>
+        </div>
+
+        <div class="stats-bar" aria-label="Live stream telemetry">
+          <div class="stat-chip">
+            <span class="stat-label">Total Logs</span>
+            <strong class="stat-val" id="totalLogsVal">0</strong>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Filtered</span>
+            <strong class="stat-val" id="filteredLogsVal">0</strong>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">DOM Nodes</span>
+            <strong class="stat-val" id="domNodesVal">0</strong>
+          </div>
+          <div class="spark-wrap" title="Recent ERROR/WARN rate">
+            <span class="stat-label">Err Spark</span>
+            <canvas id="sparklineCanvas" width="110" height="28" aria-label="Error rate sparkline"></canvas>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Log filtering and search controls">
+      <div class="container toolbar-inner">
+        <div class="level-group" role="group" aria-label="Log severity filters">
+          <button type="button" class="level-btn is-active" data-level="INFO" aria-pressed="true">INFO</button>
+          <button type="button" class="level-btn is-active" data-level="WARN" aria-pressed="true">WARN</button>
+          <button type="button" class="level-btn is-active" data-level="ERROR" aria-pressed="true">ERROR</button>
+          <button type="button" class="level-btn is-active" data-level="DEBUG" aria-pressed="true">DEBUG</button>
+        </div>
+
+        <div class="search-group">
+          <div class="search-input-wrap">
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search service or message..."
+              aria-label="Search logs by keyword or regex"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button
+              type="button"
+              id="regexToggleBtn"
+              class="btn btn-chip"
+              aria-pressed="false"
+              title="Toggle Regular Expression mode"
+            >
+              .*
+            </button>
+          </div>
+          <span class="match-count" id="matchCountText">0 matches</span>
+          <button type="button" id="prevMatchBtn" class="btn btn-ghost" disabled>Prev Match</button>
+          <button type="button" id="nextMatchBtn" class="btn btn-ghost" disabled>Next Match</button>
+        </div>
+
+        <div class="stream-group">
+          <span class="rate-pill" id="streamStatusPill">LIVE 25/s</span>
+          <button type="button" id="streamToggleBtn" class="btn btn-primary" aria-pressed="false">
+            Pause Stream
+          </button>
+        </div>
+      </div>
+      <p class="regex-error container" id="regexErrorText" hidden role="alert"></p>
+    </section>
+
+    <main class="container terminal-shell">
+      <div class="terminal-head" aria-hidden="true">
+        <span>#ID</span>
+        <span>TIME</span>
+        <span>LEVEL</span>
+        <span>SERVICE</span>
+        <span>MESSAGE</span>
+      </div>
+
+      <div class="viewport-wrap">
+        <div
+          id="logViewport"
+          class="log-viewport"
+          tabindex="0"
+          role="region"
+          aria-label="Virtualized server logs output"
+        >
+          <div id="logSpacer" class="log-spacer">
+            <div id="logContent" class="log-content"></div>
+          </div>
+        </div>
+
+        <button type="button" id="jumpLatestBtn" class="jump-btn" hidden>
+          Jump to Latest
+        </button>
+      </div>
+    </main>
+  </body>
+</html>
